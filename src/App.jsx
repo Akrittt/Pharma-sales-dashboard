@@ -5,6 +5,7 @@ import Dashboard from './components/Dashboard';
 import UploadPage from './components/UploadPage';
 import { Button } from './components/ui/Button';
 import { Menu } from 'lucide-react';
+import { apiService } from './services/api';
 import './App.css';
 
 export default function App() {
@@ -12,12 +13,14 @@ export default function App() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleUpload = (file) => {
-    console.log('File uploaded:', file.name);
-    // Here you would typically send the file to your Spring Boot backend
-    // const formData = new FormData();
-    // formData.append('file', file);
-    // fetch('/api/upload', { method: 'POST', body: formData });
-    alert('File uploaded successfully! (Demo mode)');
+    if (!file) return;
+    try {
+        const result = apiService.uploadFile(file);
+        console.log('Upload result:', result);
+    } catch (error) {
+        console.error('Upload error:', error);
+    }
+    
   };
 
   const renderContent = () => {

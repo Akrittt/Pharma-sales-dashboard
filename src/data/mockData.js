@@ -8,30 +8,29 @@ export const mockSalesData = [
 ];
 
 export const mockRegionData = [
-  { region: 'North', revenue: 18000, sales: 240 },
-  { region: 'South', revenue: 14700, sales: 260 },
-  { region: 'East', revenue: 3000, sales: 200 },
-  { region: 'West', revenue: 3600, sales: 120 },
+  { region: 'North', totalRevenue: 18000, totalUnits: 240 },
+  { region: 'South', totalRevenue: 14700, totalUnits: 260 },
+  { region: 'East', totalRevenue: 3000, totalUnits: 200 },
+  { region: 'West',totalRevenue: 3600, totalUnits: 120 },
 ];
 
 export const mockTrendData = [
-  { month: 'Jan', revenue: 16500 },
-  { month: 'Feb', revenue: 15600 },
-  { month: 'Mar', revenue: 16200 },
-  { month: 'Apr', revenue: 18900 },
-  { month: 'May', revenue: 20100 },
-  { month: 'Jun', revenue: 19800 },
+  { period: 'Jan', totalRevenue: 16500 },
+  { period: 'Feb', totalRevenue: 15600 },
+  { period: 'Mar', totalRevenue: 16200 },
+  { period: 'Apr', totalRevenue: 18900 },
+  { period: 'May', totalRevenue: 20100 },
+  { period: 'Jun', totalRevenue: 19800 },
 ];
 
 export const mockProductData = [
-  { name: 'Insulin', value: 25500, fill: '#8884d8' },
-  { name: 'Aspirin', value: 8100, fill: '#82ca9d' },
-  { name: 'Vitamin D', value: 5700, fill: '#ffc658' },
-];
-
+  { productName: 'Insulin', totalRevenue: 25500, fill: '#8884d8' },
+  { productName: 'Aspirin', totalRevenue: 8100, fill: '#82ca9d' },
+  { productName: 'Vitamin D', totalRevenue: 5700, fill: '#ffc658' },
+]
 export const mockTopReps = [
-  { name: 'John Smith', revenue: 18000, sales: 240 },
-  { name: 'Sarah Johnson', revenue: 14700, sales: 260 },
-  { name: 'Mike Wilson', revenue: 3000, sales: 200 },
-  { name: 'Emily Davis', revenue: 3600, sales: 120 },
+  { salesRep: 'John Smith', totalRevenue:18000, totalUnits: 240 },
+  { salesRep: 'Sarah Johnson', totalRevenue: 14700, totalUnits: 260 },
+  { salesRep: 'Mike Wilson', totalRevenue: 3000, totalUnits: 200 },
+  { salesRep: 'Emily Davis', totalRevenue: 3600, totalUnits: 120 },
 ];

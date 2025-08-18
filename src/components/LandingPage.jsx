@@ -3,7 +3,7 @@ import { Button } from './ui/Button';
 import { TrendingUp, Users, Package } from 'lucide-react';
 
 const LandingPage = ({ onGoToDashboard }) => (
-  <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+  <div className="min-h-screen bg-gradient-to-br from-purple-50 to-indigo-100 flex items-center justify-center py-10">
     <div className="text-center max-w-4xl mx-auto px-4">
       <h1 className="text-5xl font-bold text-gray-900 mb-6">
         Pharma Sales Insights Dashboard

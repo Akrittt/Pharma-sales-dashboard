@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect, use } from 'react';
 import { Card, CardHeader, CardContent } from './ui/Card';
 import { Button } from './ui/Button';
+import { apiService } from '../services/api';
+import { useApi } from '../hooks/useApi';
 
 const DataTable = ({ data, filters, searchTerm }) => {
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 5;
+  const itemsPerPage = 10;
+  const [salesData, setSalesData] = useState(data);
+  const { data:salesDataResponse} = useApi(apiService.getSalesData, [filters]);
 
   // Filter and search data
-  const filteredData = data.filter(item => {
+  const filteredData = salesData.filter(item => {
     const matchesFilters = (!filters.region || item.region === filters.region) &&
                           (!filters.product || item.product === filters.product);
     const matchesSearch = !searchTerm || 
@@ -20,6 +24,14 @@ const DataTable = ({ data, filters, searchTerm }) => {
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedData = filteredData.slice(startIndex, startIndex + itemsPerPage);
+
+  useEffect(() => {
+    if (salesDataResponse) {
+      setSalesData(salesDataResponse);
+      console.log('Sales Data:', salesData);
+    }
+  }, [salesDataResponse]);
+
 
   return (
     <Card>
@@ -44,9 +56,9 @@ const DataTable = ({ data, filters, searchTerm }) => {
                 <tr key={item.id} className="border-b border-gray-100 hover:bg-gray-50">
                   <td className="p-2">{item.date}</td>
                   <td className="p-2">{item.region}</td>
-                  <td className="p-2">{item.product}</td>
-                  <td className="p-2">{item.representative}</td>
-                  <td className="p-2">{item.quantity}</td>
+                  <td className="p-2">{item.productName}</td>
+                  <td className="p-2">{item.salesRep}</td>
+                  <td className="p-2">{item.unitsSold}</td>
                   <td className="p-2">${item.revenue.toLocaleString()}</td>
                 </tr>
               ))}

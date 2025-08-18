@@ -16,7 +16,7 @@ const FiltersBar = ({ filters, setFilters, searchTerm, setSearchTerm }) => {
               placeholder="Search..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10"
+              className="pl-10 w-full"
             />
           </div>
 

@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080/api';
+const API_BASE_URL =  'http://localhost:8080/api';
 
 export const apiService = {
   // Upload CSV file
@@ -7,7 +7,7 @@ export const apiService = {
     formData.append('file', file);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/upload`, {
+      const response = await fetch(`${API_BASE_URL}/sales/upload`, {
         method: 'POST',
         body: formData,
       });
@@ -26,7 +26,7 @@ export const apiService = {
   // Get sales by region
   getSalesByRegion: async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/sales-by-region`);
+      const response = await fetch(`${API_BASE_URL}/sales/region`);
       return await response.json();
     } catch (error) {
       console.error('Error fetching sales by region:', error);
@@ -37,7 +37,7 @@ export const apiService = {
   // Get sales trend
   getSalesTrend: async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/sales-trend`);
+      const response = await fetch(`${API_BASE_URL}/sales/trend`);
       return await response.json();
     } catch (error) {
       console.error('Error fetching sales trend:', error);
@@ -48,7 +48,7 @@ export const apiService = {
   // Get top products
   getTopProducts: async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/top-products`);
+      const response = await fetch(`${API_BASE_URL}/sales/top-products`);
       return await response.json();
     } catch (error) {
       console.error('Error fetching top products:', error);
@@ -59,7 +59,7 @@ export const apiService = {
   // Get top representatives
   getTopReps: async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/top-reps`);
+      const response = await fetch(`${API_BASE_URL}/sales/top-reps`);
       return await response.json();
     } catch (error) {
       console.error('Error fetching top reps:', error);
@@ -76,7 +76,7 @@ export const apiService = {
       if (filters.product) queryParams.append('product', filters.product);
       if (filters.dateRange) queryParams.append('dateRange', filters.dateRange);
       
-      const url = `${API_BASE_URL}/sales${queryParams.toString() ? '?' + queryParams.toString() : ''}`;
+      const url = `${API_BASE_URL}/sales/sales${queryParams.toString() ? '?' + queryParams.toString() : ''}`;
       const response = await fetch(url);
       
       return await response.json();

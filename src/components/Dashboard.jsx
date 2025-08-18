@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import ChartsSection from './ChartsSection';
-import DataTable from './DataTable';
-import FilterBar from './FilterBar';
+import ChartsSection from './ChartsSection.jsx';
+import DataTable from './DataTable.jsx';
+import FilterBar from './FilterBar.jsx';
 import { mockSalesData } from '../data/mockData';
+
 
 const Dashboard = () => {
   const [data, setData] = useState(mockSalesData);
   const [filters, setFilters] = useState({ region: '', product: '', dateRange: '' });
   const [searchTerm, setSearchTerm] = useState('');
-
+  
+  
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -25,7 +27,7 @@ const Dashboard = () => {
         setSearchTerm={setSearchTerm}
       />
       
-      <ChartsSection data={data} filters={filters} />
+      <ChartsSection filters={filters} />
       
       <DataTable 
         data={data}

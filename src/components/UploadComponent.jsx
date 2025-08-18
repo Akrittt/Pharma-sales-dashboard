@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Card, CardHeader, CardContent } from './ui/Card';
 import { Button } from './ui/Button';
 import { Upload, FileText } from 'lucide-react';
+import { useApi } from '../hooks/useApi';
+import { apiService } from '../services/api'; 
 
 const UploadComponent = ({ onUpload }) => {
   const [file, setFile] = useState(null);
@@ -15,8 +17,7 @@ const UploadComponent = ({ onUpload }) => {
     if (!file) return;
     
     setIsUploading(true);
-    
-    // Simulate API call
+     // Simulate API call
     setTimeout(() => {
       onUpload(file);
       setIsUploading(false);

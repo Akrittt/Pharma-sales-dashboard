@@ -9,7 +9,7 @@ const Sidebar = ({ activeTab, setActiveTab, isMobileMenuOpen, setIsMobileMenuOpe
     { id: 'upload', label: 'Upload Data', icon: FileSpreadsheet },
   ];
 
-  const sidebarClass = `fixed inset-y-0 left-0 z-50 w-64 bg-gray-900 text-white transform ${
+  const sidebarClass = `fixed inset-y-0 left-0 z-50 w-55 bg-gray-900 text-white transform ${
     isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
   } transition-transform duration-200 ease-in-out lg:translate-x-0 lg:static lg:inset-0`;
 
